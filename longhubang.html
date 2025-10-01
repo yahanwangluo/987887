@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漂友之家积分龙虎榜 - 奖励公示</title>
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .leaderboard-container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .trophy-icon {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: #f1c40f;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .leaderboard {
+            padding: 20px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leaderboard-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .leaderboard-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: linear-gradient(to bottom, #3498db, #2ecc71);
+        }
+
+        .rank {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .rank-1 {
+            background: linear-gradient(135deg, #f1c40f, #e67e22);
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.4);
+        }
+
+        .rank-2 {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            box-shadow: 0 4px 15px rgba(149, 165, 166, 0.4);
+        }
+
+        .rank-3 {
+            background: linear-gradient(135deg, #cd7f32, #b5651d);
+            box-shadow: 0 4px 15px rgba(205, 127, 50, 0.4);
+        }
+
+        .user-info {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .username {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .score-reward {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .score {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e74c3c;
+        }
+
+        .reward {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 8px rgba(39, 174, 96, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .medal {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .rank-1 .medal { color: #f1c40f; }
+        .rank-2 .medal { color: #95a5a6; }
+        .rank-3 .medal { color: #cd7f32; }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .leaderboard-item {
+                padding: 15px;
+            }
+            
+            .score-reward {
+                flex-direction: column;
+                gap: 5px;
+                align-items: flex-end;
+            }
+            
+            .username {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .score-reward {
+                flex-direction: row;
+                align-items: center;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="leaderboard-container">
+        <div class="header">
+            <div class="trophy-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h1>漂友之家积分龙虎榜</h1>
+            <p>本群（@dnyhome）9月积分排行榜奖励发放结果公示，恭喜以下漂友</p>
+        </div>
+        
+        <div class="leaderboard">
+            <!-- 第1名 -->
+            <div class="leaderboard-item">
+                <div class="rank rank-1">1</div>
+                <div class="user-info">
+                    <div class="username">
+                        <i class="fas fa-medal medal"></i>
+                        L
+                    </div>
+                    <div class="score-reward">
+                        <div class="score">810 积分</div>
+                        <div class="reward">288 U</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第2名 -->
+            <div class="leaderboard-item">
+                <div class="rank rank-2">2</div>
+                <div class="user-info">
+                    <div class="username">
+                        <i class="fas fa-medal medal"></i>
+                        surprise-惊喜
+                    </div>
+                    <div class="score-reward">
+                        <div class="score">361 积分</div>
+                        <div class="reward">188 U</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第3名 -->
+            <div class="leaderboard-item">
+                <div class="rank rank-3">3</div>
+                <div class="user-info">
+                    <div class="username">
+                        <i class="fas fa-medal medal"></i>
+                        小寻
+                    </div>
+                    <div class="score-reward">
+                        <div class="score">219 积分</div>
+                        <div class="reward">98 U</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第4-10名 -->
+            <div class="leaderboard-item">
+                <div class="rank">4</div>
+                <div class="user-info">
+                    <div class="username">西港陈浩南</div>
+                    <div class="score-reward">
+                        <div class="score">209 积分</div>
+                        <div class="reward">68 U</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="leaderboard-item">
+                <div class="rank">5</div>
+                <div class="user-info">
+                    <div class="username">LlL</div>
+                    <div class="score-reward">
+                        <div class="score">201 积分</div>
+                        <div class="reward">58 U</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="leaderboard-item">
+                <div class="rank">6</div>
+                <div class="user-info">
+                    <div class="username">富霄集团（香烟）</div>
+                    <div class="score-reward">
+                        <div class="score">172 积分</div>
+                        <div class="reward">28 U</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="leaderboard-item">
+                <div class="rank">7</div>
+                <div class="user-info">
+                    <div class="username">冰雪</div>
+                    <div class="score-reward">
+                        <div class="score">162 积分</div>
+                        <div class="reward">28 U</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="leaderboard-item">
+                <div class="rank">8</div>
+                <div class="user-info">
+                    <div class="username">软萌小团子</div>
+                    <div class="score-reward">
+                        <div class="score">154 积分</div>
+                        <div class="reward">28 U</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="leaderboard-item">
+                <div class="rank">9</div>
+                <div class="user-info">
+                    <div class="username">阿财</div>
+                    <div class="score-reward">
+                        <div class="score">148 积分</div>
+                        <div class="reward">28 U</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="leaderboard-item">
+                <div class="rank">10</div>
+                <div class="user-info">
+                    <div class="username">大牛</div>
+                    <div class="score-reward">
+                        <div class="score">138 积分</div>
+                        <div class="reward">28 U</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>吹水就能拿积分，积分参与领USDT，现在就来@dnyhome</p>
+        </div>
+    </div>
+</body>
+</html>
